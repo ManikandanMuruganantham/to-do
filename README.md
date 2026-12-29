@@ -1,11 +1,11 @@
 # Daymark
 
-A small, responsive daily planner. It runs as a static website with no build step or third-party dependencies.
+A small, responsive daily planner. It runs as a static website with no build step. Cloud sync loads the Supabase client from a CDN.
 
 ## Run it
 
-- Open `index.html` in a modern browser, or
-- From this folder, run `python -m http.server 8000` and open <http://localhost:8000>.
+- Open `index.html` in a modern browser for local-only use, or
+- From this folder, run `python -m http.server 8000` and open <http://localhost:8000> to test cloud sync locally.
 - Browser notifications require a secure origin such as `localhost` or HTTPS; they may not work when opening the file directly.
 
 ## Daily use
@@ -40,4 +40,4 @@ The included GitHub Actions workflow publishes the static site whenever changes 
 2. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
 3. Push the project to the `main` branch. Check the **Actions** tab for the Pages deployment. The live URL will be shown in the workflow's deployment details.
 
-GitHub Pages serves the app, but task records remain local to each visitor's browser. A private repository does not automatically make its Pages site private; verify the site's access settings and your plan before publishing sensitive content.
+GitHub Pages hosts the app. Tasks stay in the browser until the user signs in; signed-in users sync their tasks through Supabase. A private repository does not automatically make its Pages site private; verify the site's access settings and your plan before publishing sensitive content.
