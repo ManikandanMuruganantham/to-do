@@ -36,6 +36,9 @@
     .top-actions { display: flex; align-items: center; gap: 12px; }
     .today-chip { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; color: #46564d; font-size: 12px; font-weight: 650; }
     .today-dot { width: 7px; height: 7px; background: #55a376; border-radius: 50%; }
+    .sync-button { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 9px 12px; border: 1px solid #dce5dc; border-radius: 999px; color: var(--green-dark); background: var(--paper); font-size: 12px; font-weight: 700; }
+    .sync-button:hover { border-color: #a9c9b2; background: #f9fcf8; }
+    .sync-button svg { width: 16px; height: 16px; }
     .notify-button { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #dce5dc; border-radius: 999px; color: var(--green-dark); background: var(--paper); font-size: 12px; font-weight: 700; transition: .18s ease; }
     .notify-button:hover { border-color: #a9c9b2; background: #f9fcf8; }
     .notify-button svg { width: 16px; height: 16px; }
@@ -45,7 +48,8 @@
     .intro-copy { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
     .live-indicator { display: inline-flex; align-items: center; gap: 7px; color: #617168; font-size: 12px; white-space: nowrap; }
     .live-indicator span { width: 7px; height: 7px; border-radius: 50%; background: #54a775; box-shadow: 0 0 0 4px #e5f1e8; }
-    .upcoming-panel { margin-bottom: 25px; overflow: hidden; }
+    .upcoming-panel { margin-bottom: 0; overflow: hidden; }
+    .sidebar-stack { display: grid; align-content: start; gap: 18px; }
     .upcoming-count { color: var(--muted); font-size: 11px; white-space: nowrap; }
     .upcoming-list { max-height: 360px; overflow-y: auto; padding: 0 22px 12px; }
     .upcoming-day-group + .upcoming-day-group { margin-top: 7px; padding-top: 13px; border-top: 1px solid #eff1ed; }
@@ -54,7 +58,7 @@
     .upcoming-task:last-child { border-bottom: 0; }
     .upcoming-task-time { color: #68766e; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .upcoming-task-name { overflow: hidden; color: #283a30; font-size: 13px; font-weight: 620; text-overflow: ellipsis; white-space: nowrap; }
-    .upcoming-empty { padding: 27px 8px 31px; color: var(--muted); font-size: 13px; text-align: center; }
+    .upcoming-empty { padding: 16px 8px; color: var(--muted); font-size: 13px; text-align: center; }
     .main-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(290px, .72fr); align-items: start; gap: 18px; }
     .panel { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 8px 25px rgba(27,49,37,.035); }
     .schedule-panel { min-height: 390px; }
@@ -103,6 +107,20 @@
     .add-button svg { width: 16px; height: 16px; }
     .storage-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 15px; padding: 11px; border-radius: 10px; color: #68766e; background: #f5f7f3; font-size: 10px; line-height: 1.45; }
     .storage-note svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--green); }
+    .sync-dialog { width: min(420px, calc(100vw - 28px)); max-width: none; max-height: calc(100dvh - 28px); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); background: var(--paper); box-shadow: var(--shadow); }
+    .sync-dialog::backdrop { background: rgba(20, 37, 28, .42); backdrop-filter: blur(3px); }
+    .sync-dialog-body { padding: 22px; }
+    .sync-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .sync-dialog-title { margin: 0; font-size: 18px; letter-spacing: -.03em; }
+    .sync-dialog-copy { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .sync-close { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: white; font-size: 18px; }
+    .sync-status { margin: 16px 0; padding: 10px 12px; border-radius: 10px; color: #526359; background: #f5f7f3; font-size: 12px; line-height: 1.45; }
+    .sync-status[data-error="true"] { color: #a43e35; background: #fbefed; }
+    .sync-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .sync-action-button { min-height: 42px; padding: 9px 10px; border: 1px solid #dce5dc; border-radius: 10px; color: var(--green-dark); background: white; font-size: 12px; font-weight: 750; }
+    .sync-action-button.primary { border-color: var(--green); color: white; background: var(--green); }
+    .sync-action-button:disabled { cursor: not-allowed; opacity: .55; }
+    .sync-signout { width: 100%; margin-top: 10px; }
     .toast { position: fixed; right: 24px; bottom: 24px; z-index: 5; max-width: min(360px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 12px; color: white; background: #243b2f; box-shadow: var(--shadow); font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
     .footer-note { margin-top: 22px; color: #98a29b; font-size: 10px; text-align: center; }
@@ -118,15 +136,18 @@
       .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
       .brand-caption { display: none; }
       .today-chip { display: none; }
+      .top-actions { gap: 6px; }
+      .sync-button { padding: 9px 10px; }
+      #syncButtonLabel { display: none; }
       .notify-button { padding: 9px 10px; font-size: 11px; }
       .intro { align-items: flex-start; }
       .intro-copy { max-width: 260px; font-size: 12px; line-height: 1.45; }
       .live-indicator { margin-top: 4px; font-size: 0; }
       .live-indicator span { width: 8px; height: 8px; }
-      .upcoming-list { padding-right: 15px; padding-left: 15px; }
       .panel-head { align-items: flex-start; flex-direction: column; padding: 18px 17px 14px; }
       .date-control { width: 100%; justify-content: space-between; }
       .date-control input { flex: 1; max-width: 190px; }
+      .upcoming-list { padding-right: 15px; padding-left: 15px; }
       .task-list { padding-right: 15px; padding-left: 15px; }
       .task-row { grid-template-columns: 48px 18px minmax(0, 1fr) 30px 30px; gap: 6px; }
       .add-panel { padding: 19px; }
@@ -148,6 +169,10 @@
       </div>
       <div class="top-actions">
         <div class="today-chip"><span class="today-dot"></span><span id="todayChip">Today</span></div>
+        <button class="sync-button" id="syncButton" type="button" aria-label="Sync account" title="Sync tasks across devices">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 0-14.3-2A5 5 0 0 0 6 19h12a4 4 0 0 0 2-7.5ZM12 10v8m-3-3 3 3 3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="syncButtonLabel">Set up sync</span>
+        </button>
         <button class="notify-button" id="notifyButton" type="button" title="Enable browser notifications">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span id="notifyButtonText">Enable alerts</span>
@@ -163,8 +188,6 @@
       </div>
       <div class="live-indicator"><span></span> Live · refreshes every 10 sec</div>
     </section>
-
-    
 
     <section class="main-grid">
       <article class="panel schedule-panel">
@@ -188,54 +211,84 @@
 
       <div class="sidebar-stack">
         <section class="panel upcoming-panel" aria-label="Upcoming tasks">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">Upcoming tasks</h2>
-          <p class="panel-subtitle">Pending tasks grouped by date and time</p>
-        </div>
-        <span class="upcoming-count" id="upcomingCount">0 tasks</span>
-      </div>
-      <div class="upcoming-list" id="upcomingList" aria-live="polite"></div>
-    </section>
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Upcoming tasks</h2>
+              <p class="panel-subtitle">Pending tasks grouped by date and time</p>
+            </div>
+            <span class="upcoming-count" id="upcomingCount">0 tasks</span>
+          </div>
+          <div class="upcoming-list" id="upcomingList" aria-live="polite"></div>
+        </section>
+
         <aside class="panel add-panel">
-        <h2 class="panel-title">Add a task</h2>
-        <p class="add-description">Give it a time and a place in your day.</p>
-        <form id="taskForm">
-          <div class="field">
-            <label for="taskTitle">Task name</label>
-            <input id="taskTitle" type="text" maxlength="120" placeholder="e.g. Review project notes" required>
-          </div>
-          <div class="field-pair">
+          <h2 class="panel-title">Add a task</h2>
+          <p class="add-description">Give it a time and a place in your day.</p>
+          <form id="taskForm">
             <div class="field">
-              <label for="taskDate">Date</label>
-              <input id="taskDate" type="date" required>
+              <label for="taskTitle">Task name</label>
+              <input id="taskTitle" type="text" maxlength="120" placeholder="e.g. Review project notes" required>
             </div>
-            <div class="field">
-              <label for="taskTime">Time</label>
-              <input id="taskTime" type="time" required>
+            <div class="field-pair">
+              <div class="field">
+                <label for="taskDate">Date</label>
+                <input id="taskDate" type="date" required>
+              </div>
+              <div class="field">
+                <label for="taskTime">Time</label>
+                <input id="taskTime" type="time" required>
+              </div>
             </div>
+            <button class="add-button" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Add to schedule
+            </button>
+          </form>
+          <div class="storage-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.6c0 4.1-2.8 7.4-7 8.9-4.2-1.5-7-4.8-7-8.9V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="saveStatus" aria-live="polite">Saved in this browser only. Sign in to sync across devices; export backups regularly.</span>
           </div>
-          <button class="add-button" type="submit">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            Add to schedule
-          </button>
-        </form>
-        <div class="storage-note">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 19 6v5.6c0 4.1-2.8 7.4-7 8.9-4.2-1.5-7-4.8-7-8.9V6l7-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Tasks are stored separately in this browser. Export a backup regularly to keep your data safe.
-        </div>
-        <div class="data-tools" aria-label="Task data backup">
-          <button class="data-tool-button" id="exportDataButton" type="button">Export backup</button>
-          <button class="data-tool-button" id="importDataButton" type="button">Restore backup</button>
-          <input id="importDataFile" type="file" accept="application/json,.json" hidden>
-        </div>
-      </aside>
+          <div class="data-tools" aria-label="Task data backup">
+            <button class="data-tool-button" id="exportDataButton" type="button">Export backup</button>
+            <button class="data-tool-button" id="importDataButton" type="button">Restore backup</button>
+            <input id="importDataFile" type="file" accept="application/json,.json" hidden>
+          </div>
+        </aside>
       </div>
     </section>
     <p class="footer-note">A calm little corner for your plans · Daymark</p>
   </main>
+  <dialog class="sync-dialog" id="syncDialog" aria-labelledby="syncDialogTitle">
+    <div class="sync-dialog-body">
+      <div class="sync-dialog-head">
+        <div>
+          <h2 class="sync-dialog-title" id="syncDialogTitle">Sync across devices</h2>
+          <p class="sync-dialog-copy">Use the same account on your phone and computer. Existing tasks on each device will be merged when you sign in.</p>
+        </div>
+        <button class="sync-close" id="closeSyncDialog" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="sync-status" id="syncStatus" role="status" aria-live="polite">Cloud sync is not configured.</p>
+      <form id="syncForm">
+        <div class="field">
+          <label for="syncEmail">Email</label>
+          <input id="syncEmail" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="syncPassword">Password</label>
+          <input id="syncPassword" type="password" autocomplete="current-password" minlength="8" required>
+        </div>
+        <div class="sync-actions">
+          <button class="sync-action-button primary" id="signInButton" type="button">Sign in</button>
+          <button class="sync-action-button" id="signUpButton" type="button">Create account</button>
+        </div>
+        <button class="sync-action-button sync-signout" id="signOutButton" type="button" hidden>Sign out</button>
+      </form>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
   <script>
     (() => {
       const STORAGE_KEY = "daymark.tasks.v1";
@@ -247,10 +300,19 @@
       const taskForm = $("taskForm");
       const taskList = $("taskList");
       const toast = $("toast");
-      let tasksByDate = loadTasks();
+      const syncDialog = $("syncDialog");
+      const syncStatus = $("syncStatus");
+      const saveStatus = $("saveStatus");
+      const supabaseConfig = window.DAYMARK_SUPABASE_CONFIG || {};
+      let tasksByDate = normalizeTaskSet(loadTasks());
       let toastTimer;
       let notificationsEnabled = false;
       let lastNotificationText = "";
+      let supabaseClient = null;
+      let currentUser = null;
+      let syncTimer = null;
+      let syncInProgress = false;
+      let syncRequested = false;
 
       function localDateKey(date = new Date()) {
         const year = date.getFullYear();
@@ -301,19 +363,262 @@
         }
       }
 
-      function saveTasks() {
+      function normalizeTaskSet(value) {
+        const byId = new Map();
+        if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+        const fallbackTime = Date.now();
+        for (const [date, entries] of Object.entries(value)) {
+          if (!isValidDateKey(date) || !Array.isArray(entries)) continue;
+          for (const entry of entries) {
+            if (!entry || typeof entry.title !== "string" || !entry.title.trim()
+              || typeof entry.time !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(entry.time)
+              || typeof entry.done !== "boolean") continue;
+            const createdAt = Number.isFinite(entry.createdAt) ? entry.createdAt : fallbackTime;
+            const task = {
+              id: typeof entry.id === "string" && entry.id ? entry.id : makeId(),
+              title: entry.title.trim(),
+              time: entry.time,
+              done: entry.done,
+              createdAt,
+              updatedAt: Number.isFinite(entry.updatedAt) ? entry.updatedAt : createdAt,
+              deleted: entry.deleted === true
+            };
+            const previous = byId.get(task.id);
+            if (!previous || task.updatedAt > previous.task.updatedAt
+              || (task.updatedAt === previous.task.updatedAt
+                && JSON.stringify(task) > JSON.stringify(previous.task))) {
+              byId.set(task.id, { date, task });
+            }
+          }
+        }
+        const normalized = {};
+        for (const { date, task } of byId.values()) {
+          if (!normalized[date]) normalized[date] = [];
+          normalized[date].push(task);
+        }
+        for (const tasks of Object.values(normalized)) tasks.sort((a, b) => a.id.localeCompare(b.id));
+        return Object.fromEntries(Object.entries(normalized).sort(([a], [b]) => a.localeCompare(b)));
+      }
+
+      function mergeTaskSets(localTasks, cloudTasks) {
+        const combined = {};
+        for (const taskSet of [normalizeTaskSet(localTasks), normalizeTaskSet(cloudTasks)]) {
+          for (const [date, tasks] of Object.entries(taskSet)) {
+            if (!combined[date]) combined[date] = [];
+            combined[date].push(...tasks);
+          }
+        }
+        return normalizeTaskSet(combined);
+      }
+
+      function taskSetsEqual(first, second) {
+        return JSON.stringify(normalizeTaskSet(first)) === JSON.stringify(normalizeTaskSet(second));
+      }
+
+      function touchTask(task) {
+        const previousUpdate = Number.isFinite(task.updatedAt) ? task.updatedAt : task.createdAt || 0;
+        task.updatedAt = Math.max(Date.now(), previousUpdate + 1);
+      }
+
+      function updateSaveStatus(message, isError = false) {
+        saveStatus.textContent = message;
+        saveStatus.dataset.error = String(isError);
+      }
+
+      function updateSyncStatus(message, isError = false) {
+        syncStatus.textContent = message;
+        syncStatus.dataset.error = String(isError);
+      }
+
+      function saveTasks({ sync = true } = {}) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(tasksByDate));
+          updateSaveStatus(currentUser
+            ? "Saved on this device. Syncing your account…"
+            : "Saved in this browser. Sign in to sync across devices.");
         } catch (error) {
           console.error("Could not save tasks:", error);
+          updateSaveStatus("This browser could not save the change. Export a backup.", true);
           showToast("Could not save tasks in this browser.");
+        }
+        if (sync) queueCloudSync();
+      }
+
+      function isSupabaseConfigured() {
+        try {
+          const url = new URL(supabaseConfig.url);
+          return url.protocol === "https:"
+            && typeof supabaseConfig.anonKey === "string"
+            && supabaseConfig.anonKey.length > 20
+            && !/YOUR_|PLACEHOLDER/i.test(supabaseConfig.anonKey);
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function queueCloudSync() {
+        if (!currentUser || !supabaseClient) return;
+        clearTimeout(syncTimer);
+        updateSaveStatus("Saved on this device. Cloud sync is pending.");
+        syncTimer = setTimeout(() => { void synchronizeCloud(); }, 500);
+      }
+
+      function reportSyncError(error) {
+        console.error("Cloud sync failed:", error);
+        const detail = error && typeof error.message === "string" ? ` ${error.message}` : "";
+        updateSyncStatus(`Cloud sync failed.${detail}`.slice(0, 220), true);
+        updateSaveStatus("Saved on this device; cloud sync needs attention.", true);
+      }
+
+      async function synchronizeCloud() {
+        if (!currentUser || !supabaseClient) return;
+        if (syncInProgress) {
+          syncRequested = true;
+          return;
+        }
+        if (!navigator.onLine) {
+          updateSyncStatus("Offline. This device is saved; cloud sync will retry when online.", true);
+          updateSaveStatus("Saved on this device. Cloud sync is waiting for internet.");
+          return;
+        }
+
+        syncInProgress = true;
+        try {
+          do {
+            syncRequested = false;
+            const userId = currentUser.id;
+            updateSyncStatus("Syncing tasks…");
+            const { data, error } = await supabaseClient
+              .from("daymark_planner")
+              .select("tasks")
+              .eq("user_id", userId)
+              .maybeSingle();
+            if (error) throw error;
+
+            const cloudTasks = normalizeTaskSet(data ? data.tasks : {});
+            const mergedTasks = mergeTaskSets(tasksByDate, cloudTasks);
+            if (!taskSetsEqual(mergedTasks, tasksByDate)) {
+              tasksByDate = mergedTasks;
+              saveTasks({ sync: false });
+              renderList();
+              renderUpcomingTasks(false);
+            }
+
+            if (!data || !taskSetsEqual(mergedTasks, cloudTasks)) {
+              const { error: writeError } = await supabaseClient
+                .from("daymark_planner")
+                .upsert({
+                  user_id: userId,
+                  tasks: mergedTasks,
+                  updated_at: new Date().toISOString()
+                }, { onConflict: "user_id" });
+              if (writeError) throw writeError;
+            }
+            updateSyncStatus(`Synced for ${currentUser.email || "this account"}.`);
+            updateSaveStatus(`Saved and synced across devices at ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.`);
+          } while (syncRequested && currentUser);
+        } catch (error) {
+          reportSyncError(error);
+        } finally {
+          syncInProgress = false;
+          if (syncRequested && currentUser) {
+            syncRequested = false;
+            queueCloudSync();
+          }
+        }
+      }
+
+      async function handleAuthSession(session) {
+        if (!session || !session.user) {
+          currentUser = null;
+          $("syncButtonLabel").textContent = "Set up sync";
+          $("syncButton").title = "Sign in to sync tasks across devices";
+          $("signInButton").hidden = false;
+          $("signUpButton").hidden = false;
+          $("signOutButton").hidden = true;
+          updateSyncStatus(supabaseClient
+            ? "Sign in on every device with the same email to sync your tasks."
+            : "Cloud sync is not configured. Follow the Supabase setup in README.md.");
+          updateSaveStatus(supabaseClient
+            ? "Saved in this browser. Sign in to sync across devices."
+            : "Saved in this browser only. Cloud sync needs Supabase setup.");
+          return;
+        }
+        if (currentUser && currentUser.id === session.user.id) return;
+        currentUser = session.user;
+        $("syncButtonLabel").textContent = "Account";
+        $("syncButton").title = `Signed in as ${session.user.email || "your account"}`;
+        $("syncEmail").value = session.user.email || "";
+        $("syncPassword").value = "";
+        $("signInButton").hidden = true;
+        $("signUpButton").hidden = true;
+        $("signOutButton").hidden = false;
+        updateSyncStatus("Merging this device's tasks with your account…");
+        await synchronizeCloud();
+      }
+
+      async function initializeCloudSync() {
+        if (!isSupabaseConfigured()) {
+          $("signInButton").disabled = true;
+          $("signUpButton").disabled = true;
+          await handleAuthSession(null);
+          return;
+        }
+        if (!window.supabase || typeof window.supabase.createClient !== "function") {
+          $("signInButton").disabled = true;
+          $("signUpButton").disabled = true;
+          updateSyncStatus("Could not load Supabase. Check your internet connection and refresh.", true);
+          return;
+        }
+        supabaseClient = window.supabase.createClient(supabaseConfig.url, supabaseConfig.anonKey, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+          Promise.resolve().then(() => handleAuthSession(session)).catch(reportSyncError);
+        });
+        await handleAuthSession(data.session);
+      }
+
+      async function authenticate(action) {
+        if (!supabaseClient) {
+          updateSyncStatus("Cloud sync is not configured. Follow the Supabase setup in README.md.", true);
+          return;
+        }
+        const email = $("syncEmail").value.trim();
+        const password = $("syncPassword").value;
+        if (!email || password.length < 8) {
+          updateSyncStatus("Enter a valid email and a password with at least 8 characters.", true);
+          return;
+        }
+        $("signInButton").disabled = true;
+        $("signUpButton").disabled = true;
+        updateSyncStatus(action === "signUp" ? "Creating your account…" : "Signing in…");
+        try {
+          const result = action === "signUp"
+            ? await supabaseClient.auth.signUp({ email, password })
+            : await supabaseClient.auth.signInWithPassword({ email, password });
+          if (result.error) throw result.error;
+          if (result.data.session) {
+            await handleAuthSession(result.data.session);
+            syncDialog.close();
+          } else {
+            updateSyncStatus("Account created. Check your email to confirm it, then sign in.");
+          }
+        } catch (error) {
+          console.error("Could not authenticate with Supabase:", error);
+          updateSyncStatus(error.message || "Could not sign in. Check your email and password.", true);
+        } finally {
+          $("signInButton").disabled = false;
+          $("signUpButton").disabled = false;
         }
       }
 
       function dateTasks(date) {
         const tasks = tasksByDate[date];
         return Array.isArray(tasks)
-          ? tasks.filter((task) => task && typeof task.time === "string" && typeof task.title === "string")
+          ? tasks.filter((task) => task && !task.deleted && typeof task.time === "string" && typeof task.title === "string")
             .slice().sort((a, b) => a.time.localeCompare(b.time) || a.createdAt - b.createdAt)
           : [];
       }
@@ -374,49 +679,62 @@
           </div>`).join("");
       }
 
-      function upcomingDateLabel(date,today){
-              if(date===today)return 'Today';
-              if(date===nextDateKey(today))return 'Tomorrow';
-              return prettyDate(date);
-            }
+      function upcomingDateLabel(date, today) {
+        if (date === today) return "Today";
+        if (date === nextDateKey(today)) return "Tomorrow";
+        return prettyDate(date);
+      }
 
-      function renderUpcomingTasks(allowNotification=true){
-              const today=localDateKey();
-              const now=new Date();
-              const nowTime=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-              const groups=Object.keys(tasksByDate)
-                .filter(date=>date>=today&&isValidDateKey(date))
-                .sort()
-                .map(date=>({date,tasks:dateTasks(date).filter(task=>!task.done)}))
-                .filter(group=>group.tasks.length);
-              const pendingCount=groups.reduce((count,group)=>count+group.tasks.length,0);
-              $('upcomingCount').textContent=pendingCount+' '+(pendingCount===1?'task':'tasks');
-              if(!groups.length){
-                $('upcomingList').innerHTML='<div class="upcoming-empty">No pending tasks today or later.</div>';
-              }else{
-                $('upcomingList').innerHTML=groups.map(group=>{
-                  const rows=group.tasks.map(task=>
-                    '<div class="upcoming-task"><span class="upcoming-task-time">'+formatTime(task.time)+'</span><span class="upcoming-task-name" title="'+escapeHTML(task.title)+'">'+escapeHTML(task.title)+'</span></div>'
-                  ).join('');
-                  return '<section class="upcoming-day-group"><h3 class="upcoming-day-label">'+escapeHTML(upcomingDateLabel(group.date,today))+'</h3>'+rows+'</section>';
-                }).join('');
-              }
-              const nextTask=groups.flatMap(group=>group.tasks.map(task=>({date:group.date,task})))
-                .find(({date,task})=>date>today||task.time>nowTime);
-              const notificationText=nextTask
-                ? nextTask.task.title+' · '+upcomingDateLabel(nextTask.date,today)+' at '+formatTime(nextTask.task.time)
-                : 'No later tasks';
-              $('todayChip').textContent=prettyDate(today);
-              if(allowNotification&&notificationsEnabled&&notificationText!==lastNotificationText){
-                lastNotificationText=notificationText;
-                try{
-                  new Notification('Daymark · Upcoming tasks',{
-                    body:nextTask?'Up next: '+notificationText:notificationText,
-                    tag:'daymark-upcoming-tasks'
-                  });
-                }catch(error){console.warn('Browser notification could not be shown:',error);}
-              }
-            }
+      function renderUpcomingTasks(allowNotification = true) {
+        const today = localDateKey();
+        const now = new Date();
+        const nowTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        const groups = Object.keys(tasksByDate)
+          .filter((date) => date >= today && isValidDateKey(date))
+          .sort()
+          .map((date) => ({
+            date,
+            tasks: dateTasks(date).filter((task) => !task.done)
+          }))
+          .filter((group) => group.tasks.length);
+        const pendingCount = groups.reduce((count, group) => count + group.tasks.length, 0);
+        $("upcomingCount").textContent = `${pendingCount} ${pendingCount === 1 ? "task" : "tasks"}`;
+
+        if (!groups.length) {
+          $("upcomingList").innerHTML = `<div class="upcoming-empty">No pending tasks today or later.</div>`;
+        } else {
+          $("upcomingList").innerHTML = groups.map((group) => `
+            <section class="upcoming-day-group">
+              <h3 class="upcoming-day-label">${escapeHTML(upcomingDateLabel(group.date, today))}</h3>
+              ${group.tasks.map((task) => `
+                <div class="upcoming-task">
+                  <span class="upcoming-task-time">${formatTime(task.time)}</span>
+                  <span class="upcoming-task-name" title="${escapeHTML(task.title)}">${escapeHTML(task.title)}</span>
+                </div>`).join("")}
+            </section>`).join("");
+        }
+
+        const nextTask = groups
+          .flatMap((group) => group.tasks.map((task) => ({ date: group.date, task })))
+          .find(({ date, task }) => date > today || task.time > nowTime);
+        const nextNotificationText = nextTask
+          ? `${nextTask.task.title} · ${upcomingDateLabel(nextTask.date, today)} at ${formatTime(nextTask.task.time)}`
+          : "No later tasks";
+        $("todayChip").textContent = prettyDate(today);
+
+        if (allowNotification && notificationsEnabled && nextNotificationText !== lastNotificationText) {
+          lastNotificationText = nextNotificationText;
+          try {
+            new Notification("Daymark · Upcoming tasks", {
+              body: nextTask ? `Up next: ${nextNotificationText}` : nextNotificationText,
+              tag: "daymark-upcoming-tasks",
+              icon: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#204e3a"/><path d="M20 16v8m24-8v8M15 29h34M20 22h24a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5V27a5 5 0 0 1 5-5Z" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="m25 39 5 5 10-11" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+            });
+          } catch (error) {
+            console.warn("Browser notification could not be shown:", error);
+          }
+        }
+      }
 
       function showToast(message) {
         toast.textContent = message;
@@ -429,7 +747,9 @@
         const backup = {
           schemaVersion: 1,
           exportedAt: new Date().toISOString(),
-          tasks: tasksByDate
+          tasks: Object.fromEntries(Object.keys(tasksByDate)
+            .map((date) => [date, dateTasks(date)])
+            .filter(([, tasks]) => tasks.length))
         };
         const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -465,7 +785,9 @@
               title: task.title.trim(),
               time: task.time,
               done: task.done,
-              createdAt: Number.isFinite(task.createdAt) ? task.createdAt : Date.now()
+              createdAt: Number.isFinite(task.createdAt) ? task.createdAt : Date.now(),
+              updatedAt: Date.now(),
+              deleted: false
             };
           });
         }
@@ -487,8 +809,9 @@
           showToast("Add a task name, date, and time.");
           return;
         }
+        const now = Date.now();
         if (!tasksByDate[date]) tasksByDate[date] = [];
-        tasksByDate[date].push({ id: makeId(), title, time, done: false, createdAt: Date.now() });
+        tasksByDate[date].push({ id: makeId(), title, time, done: false, createdAt: now, updatedAt: now, deleted: false });
         saveTasks();
         viewDate.value = date;
         saveViewDate();
@@ -506,6 +829,7 @@
         const task = tasks.find((item) => item.id === control.dataset.id);
         if (!task) return;
         task.done = control.checked;
+        touchTask(task);
         saveTasks();
         renderList();
         renderUpcomingTasks();
@@ -519,6 +843,7 @@
           const task = tasks.find((item) => item.id === moveControl.dataset.id);
           const targetDate = localDateKey();
           if (!task || task.done || sourceDate === targetDate) return;
+          touchTask(task);
           const remaining = tasks.filter((item) => item.id !== task.id);
           if (remaining.length) tasksByDate[sourceDate] = remaining;
           else delete tasksByDate[sourceDate];
@@ -534,10 +859,10 @@
         const control = event.target.closest('[data-action="delete"]');
         if (!control) return;
         const tasks = tasksByDate[viewDate.value] || [];
-        const remaining = tasks.filter((item) => item.id !== control.dataset.id);
-        if (remaining.length === tasks.length) return;
-        if (remaining.length) tasksByDate[viewDate.value] = remaining;
-        else delete tasksByDate[viewDate.value];
+        const task = tasks.find((item) => item.id === control.dataset.id && !item.deleted);
+        if (!task) return;
+        task.deleted = true;
+        touchTask(task);
         saveTasks();
         renderList();
         renderUpcomingTasks();
@@ -563,8 +888,18 @@
         if (!file) return;
         try {
           const backup = validateBackup(JSON.parse(await file.text()));
-          if (!window.confirm("Restore this backup? It will replace the tasks currently saved in this browser.")) return;
-          tasksByDate = backup;
+          if (!window.confirm("Restore this backup? It will replace current tasks, including on devices syncing this account.")) return;
+          const importedIds = new Set(Object.values(backup).flat().map((task) => task.id));
+          const now = Date.now();
+          for (const tasks of Object.values(tasksByDate)) {
+            for (const task of tasks) {
+              if (!task.deleted && !importedIds.has(task.id)) {
+                task.deleted = true;
+                task.updatedAt = now;
+              }
+            }
+          }
+          tasksByDate = mergeTaskSets(tasksByDate, backup);
           saveTasks();
           viewDate.value = localDateKey();
           saveViewDate();
@@ -603,6 +938,38 @@
         }
       });
 
+      $("syncButton").addEventListener("click", () => syncDialog.showModal());
+      $("closeSyncDialog").addEventListener("click", () => syncDialog.close());
+      syncDialog.addEventListener("click", (event) => {
+        if (event.target === syncDialog) syncDialog.close();
+      });
+      $("syncForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        void authenticate("signIn");
+      });
+      $("signInButton").addEventListener("click", () => { void authenticate("signIn"); });
+      $("signUpButton").addEventListener("click", () => { void authenticate("signUp"); });
+      $("signOutButton").addEventListener("click", async () => {
+        if (!supabaseClient) return;
+        $("signOutButton").disabled = true;
+        try {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) throw error;
+          currentUser = null;
+          await handleAuthSession(null);
+          syncDialog.close();
+        } catch (error) {
+          console.error("Could not sign out of Supabase:", error);
+          updateSyncStatus(error.message || "Could not sign out.", true);
+        } finally {
+          $("signOutButton").disabled = false;
+        }
+      });
+      window.addEventListener("online", () => { void synchronizeCloud(); });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") void synchronizeCloud();
+      });
+
       const today = localDateKey();
       viewDate.value = loadViewDate();
       taskDate.value = today;
@@ -611,6 +978,13 @@
       taskTime.value = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       renderList();
       renderUpcomingTasks(false);
+      updateSaveStatus(supabaseConfig.anonKey
+        ? "Saved in this browser. Sign in to sync across devices."
+        : "Saved in this browser only. Cloud sync needs Supabase setup.");
+      void initializeCloudSync().catch(reportSyncError);
+      setInterval(() => {
+        if (currentUser && document.visibilityState === "visible") void synchronizeCloud();
+      }, 15000);
       setInterval(() => {
         renderUpcomingTasks();
         if (viewDate.value === localDateKey()) renderList();
