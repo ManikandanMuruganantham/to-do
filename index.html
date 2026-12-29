@@ -164,16 +164,7 @@
       <div class="live-indicator"><span></span> Live · refreshes every 10 sec</div>
     </section>
 
-    <section class="panel upcoming-panel" aria-label="Upcoming tasks">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">Upcoming tasks</h2>
-          <p class="panel-subtitle">Pending tasks grouped by date and time</p>
-        </div>
-        <span class="upcoming-count" id="upcomingCount">0 tasks</span>
-      </div>
-      <div class="upcoming-list" id="upcomingList" aria-live="polite"></div>
-    </section>
+    
 
     <section class="main-grid">
       <article class="panel schedule-panel">
@@ -195,7 +186,18 @@
         </div>
       </article>
 
-      <aside class="panel add-panel">
+      <div class="sidebar-stack">
+        <section class="panel upcoming-panel" aria-label="Upcoming tasks">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Upcoming tasks</h2>
+          <p class="panel-subtitle">Pending tasks grouped by date and time</p>
+        </div>
+        <span class="upcoming-count" id="upcomingCount">0 tasks</span>
+      </div>
+      <div class="upcoming-list" id="upcomingList" aria-live="polite"></div>
+    </section>
+        <aside class="panel add-panel">
         <h2 class="panel-title">Add a task</h2>
         <p class="add-description">Give it a time and a place in your day.</p>
         <form id="taskForm">
@@ -228,6 +230,7 @@
           <input id="importDataFile" type="file" accept="application/json,.json" hidden>
         </div>
       </aside>
+      </div>
     </section>
     <p class="footer-note">A calm little corner for your plans · Daymark</p>
   </main>
