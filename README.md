@@ -20,16 +20,17 @@ A small, responsive daily planner. It runs as a static website with no build ste
 
 ## Enable sync between devices
 
-Daymark is still hosted as a static GitHub Pages site. To share tasks between your phone and computer, connect it to a Supabase project:
+Daymark is configured to use Supabase for shared task storage while GitHub Pages continues to host the static app. The database table and row-level security policies are already installed, and [`supabase-config.js`](./supabase-config.js) contains the project's public URL and publishable key.
 
-1. Create a Supabase project, then open its **SQL Editor** and run [`supabase-setup.sql`](./supabase-setup.sql). The table uses row-level security so each signed-in user can access only their own task record.
-2. In the Supabase project settings, copy the **Project URL** and the public **publishable/anon key**. Put them in [`supabase-config.js`](./supabase-config.js), replacing the two `YOUR_...` values.
-3. Commit and push `supabase-config.js` to the GitHub repository so GitHub Pages serves it. The publishable/anon key is intended for browser use and is safe to publish when the SQL row-level security policies are enabled. **Never put a `service_role` key in this file.**
-4. Open the same HTTPS GitHub Pages link on both devices. Select the sync icon, create an account on one device, confirm the email if prompted, then sign in with the same email and password on the other device.
+1. Open the same HTTPS GitHub Pages link on both devices.
+2. Select the sync icon and create an account with your email and a password. Confirm the email if prompted.
+3. Sign in on each device with the same Daymark account. Existing local tasks on each device are merged on first sign-in.
 
 On first sign-in, Daymark merges local tasks from that device with the account's tasks; tasks with matching IDs resolve to the most recently updated version. Add, complete, move, and delete changes save locally immediately and sync when online. Open pages check for remote changes about every 15 seconds and when brought back online or into view. If sync fails, the page reports the error and keeps the local copy. Deleted task records are retained as sync tombstones so an offline device does not restore them accidentally.
 
 If a task disappears after refresh on the same device, verify you are reopening the exact same HTTPS URL in the same non-private browser profile and that browser site data is not being cleared. The local `file:///` page and the GitHub Pages URL do not share storage.
+
+For a new Supabase project, run [`supabase-setup.sql`](./supabase-setup.sql) and update [`supabase-config.js`](./supabase-config.js) with its Project URL and public publishable key. The key is intended for browser use when row-level security is enabled. **Never put a `service_role` or secret key in this file.**
 
 ## Publish with GitHub Pages
 
