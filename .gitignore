@@ -1,0 +1,3 @@
+# Local task backups contain personal data.
+/daymark-backup-*.json
+/data/*.json
