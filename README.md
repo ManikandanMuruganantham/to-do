@@ -11,6 +11,7 @@ A small, responsive daily planner. It runs as a static website with no build ste
 ## Daily use
 
 - The schedule opens on today. Choose any other day in **View day**, or use **Yesterday** for a quick look at the previous day.
+- The selected schedule day is remembered after refresh. **Up next** shows the next pending task across today and future dates.
 - Unfinished tasks have a move icon. It moves that task from the selected day to the next calendar day, keeping its title and time. Completed tasks cannot be moved.
 - Tasks are saved in the current browser's local storage. They are not uploaded or synced to another browser or device.
 - Use **Export backup** regularly. Keep the downloaded JSON somewhere safe; optionally place it in `data/` in this project. Use **Restore backup** to import one. Restoring replaces the tasks currently saved in that browser.
