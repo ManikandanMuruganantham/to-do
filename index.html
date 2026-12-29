@@ -45,25 +45,16 @@
     .intro-copy { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
     .live-indicator { display: inline-flex; align-items: center; gap: 7px; color: #617168; font-size: 12px; white-space: nowrap; }
     .live-indicator span { width: 7px; height: 7px; border-radius: 50%; background: #54a775; box-shadow: 0 0 0 4px #e5f1e8; }
-    .focus-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 16px; margin-bottom: 25px; }
-    .focus-card { position: relative; min-height: 176px; overflow: hidden; padding: 23px 25px; border-radius: 20px; }
-    .current-card { color: white; background: var(--green-dark); box-shadow: var(--shadow); }
-    .current-card::after { position: absolute; right: -38px; bottom: -95px; width: 250px; height: 250px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; content: ""; }
-    .current-card::before { position: absolute; right: 5px; bottom: -75px; width: 190px; height: 190px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; content: ""; }
-    .next-card { border: 1px solid var(--line); background: var(--paper); box-shadow: 0 8px 25px rgba(27,49,37,.035); }
-    .card-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .current-card .card-kicker { color: #c6dfce; }
-    .next-card .card-kicker { color: var(--green); }
-    .kicker-icon { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 8px; background: rgba(255,255,255,.12); }
-    .next-card .kicker-icon { background: var(--green-soft); }
-    .kicker-icon svg { width: 13px; height: 13px; }
-    .task-focus-title { position: relative; z-index: 1; margin: 0; max-width: 90%; font-size: clamp(19px, 2.5vw, 26px); font-weight: 650; letter-spacing: -.035em; line-height: 1.25; }
-    .task-focus-meta { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; margin-top: 11px; color: rgba(255,255,255,.72); font-size: 12px; }
-    .next-card .task-focus-meta { color: var(--muted); }
-    .time-pill { padding: 5px 8px; border-radius: 7px; color: #eff7f0; background: rgba(255,255,255,.12); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .next-card .time-pill { color: var(--green-dark); background: var(--green-soft); }
-    .focus-empty { color: rgba(255,255,255,.74); font-size: 15px; font-weight: 500; }
-    .next-card .focus-empty { color: #89958e; }
+    .upcoming-panel { margin-bottom: 25px; overflow: hidden; }
+    .upcoming-count { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .upcoming-list { max-height: 360px; overflow-y: auto; padding: 0 22px 12px; }
+    .upcoming-day-group + .upcoming-day-group { margin-top: 7px; padding-top: 13px; border-top: 1px solid #eff1ed; }
+    .upcoming-day-label { margin: 0 0 4px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .upcoming-task { display: grid; grid-template-columns: 68px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 43px; padding: 9px 0; border-bottom: 1px solid #eff1ed; }
+    .upcoming-task:last-child { border-bottom: 0; }
+    .upcoming-task-time { color: #68766e; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .upcoming-task-name { overflow: hidden; color: #283a30; font-size: 13px; font-weight: 620; text-overflow: ellipsis; white-space: nowrap; }
+    .upcoming-empty { padding: 27px 8px 31px; color: var(--muted); font-size: 13px; text-align: center; }
     .main-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(290px, .72fr); align-items: start; gap: 18px; }
     .panel { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 8px 25px rgba(27,49,37,.035); }
     .schedule-panel { min-height: 390px; }
@@ -117,8 +108,6 @@
     .footer-note { margin-top: 22px; color: #98a29b; font-size: 10px; text-align: center; }
     @media (max-width: 760px) {
       .app-shell { padding: 20px 18px 36px; }
-      .focus-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
-      .focus-card { min-height: 164px; padding: 18px; }
       .main-grid { grid-template-columns: 1fr; }
       .add-panel { grid-row: 1; }
       .schedule-panel { grid-row: 2; }
@@ -134,9 +123,7 @@
       .intro-copy { max-width: 260px; font-size: 12px; line-height: 1.45; }
       .live-indicator { margin-top: 4px; font-size: 0; }
       .live-indicator span { width: 8px; height: 8px; }
-      .focus-grid { grid-template-columns: 1fr; }
-      .focus-card { min-height: 140px; }
-      .card-kicker { margin-bottom: 14px; }
+      .upcoming-list { padding-right: 15px; padding-left: 15px; }
       .panel-head { align-items: flex-start; flex-direction: column; padding: 18px 17px 14px; }
       .date-control { width: 100%; justify-content: space-between; }
       .date-control input { flex: 1; max-width: 190px; }
@@ -177,17 +164,15 @@
       <div class="live-indicator"><span></span> Live · refreshes every 10 sec</div>
     </section>
 
-    <section class="focus-grid" aria-label="Current and upcoming task overview">
-      <article class="focus-card current-card">
-        <div class="card-kicker"><span class="kicker-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3.5 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Current task</div>
-        <h2 class="task-focus-title focus-empty" id="currentTitle">Nothing in progress</h2>
-        <div class="task-focus-meta" id="currentMeta">Your next task will show here.</div>
-      </article>
-      <article class="focus-card next-card">
-        <div class="card-kicker"><span class="kicker-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Up next</div>
-        <h2 class="task-focus-title focus-empty" id="nextTitle">You're all caught up</h2>
-        <div class="task-focus-meta" id="nextMeta">Add a task to plan ahead.</div>
-      </article>
+    <section class="panel upcoming-panel" aria-label="Upcoming tasks">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Upcoming tasks</h2>
+          <p class="panel-subtitle">Pending tasks grouped by date and time</p>
+        </div>
+        <span class="upcoming-count" id="upcomingCount">0 tasks</span>
+      </div>
+      <div class="upcoming-list" id="upcomingList" aria-live="polite"></div>
     </section>
 
     <section class="main-grid">
@@ -352,9 +337,10 @@
 
       function renderList() {
         const date = viewDate.value;
+        const today = localDateKey();
         const tasks = dateTasks(date);
         const done = tasks.filter((task) => task.done).length;
-        $("scheduleSubtitle").textContent = date === localDateKey()
+        $("scheduleSubtitle").textContent = date === today
           ? "Tasks for today, in time order"
           : `${prettyDate(date)} · in time order`;
         $("taskCount").textContent = `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`;
@@ -374,8 +360,8 @@
             <input class="task-check" type="checkbox" data-action="toggle" data-id="${escapeHTML(task.id)}"
               aria-label="${task.done ? "Mark incomplete" : "Mark complete"}: ${escapeHTML(task.title)}" ${task.done ? "checked" : ""}>
             <span class="task-name" title="${escapeHTML(task.title)}">${escapeHTML(task.title)}</span>
-            ${task.done ? `<span aria-hidden="true"></span>` : `<button class="move-task" type="button" data-action="move" data-id="${escapeHTML(task.id)}"
-              aria-label="Move ${escapeHTML(task.title)} to next day" title="Move to tomorrow">
+            ${task.done || date === today ? `<span aria-hidden="true"></span>` : `<button class="move-task" type="button" data-action="move" data-id="${escapeHTML(task.id)}"
+              aria-label="Move ${escapeHTML(task.title)} to today" title="Move to today">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5h9a3 3 0 0 1 3 3v2M16 7l3 3 3-3M16 19H7a3 3 0 0 1-3-3v-2m4 3-3-3-3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>`}
             <button class="delete-task" type="button" data-action="delete" data-id="${escapeHTML(task.id)}"
@@ -385,68 +371,49 @@
           </div>`).join("");
       }
 
-      function updateBanner(allowNotification = true) {
-        const today = localDateKey();
-        const now = new Date();
-        const nowMinutes = now.getHours() * 60 + now.getMinutes();
-        const todayTasks = dateTasks(today);
-        let currentCandidate = null;
-        let nextTask = null;
-        let nextDate = null;
+      function upcomingDateLabel(date,today){
+              if(date===today)return 'Today';
+              if(date===nextDateKey(today))return 'Tomorrow';
+              return prettyDate(date);
+            }
 
-        for (const task of todayTasks) {
-          const [hour, minute] = task.time.split(":").map(Number);
-          const taskMinutes = hour * 60 + minute;
-          if (taskMinutes <= nowMinutes) currentCandidate = task;
-        }
-
-        const upcomingDates = Object.keys(tasksByDate)
-          .filter((date) => date >= today && isValidDateKey(date))
-          .sort();
-        for (const date of upcomingDates) {
-          for (const task of dateTasks(date)) {
-            if (task.done || !/^([01]\d|2[0-3]):[0-5]\d$/.test(task.time)) continue;
-            const [hour, minute] = task.time.split(":").map(Number);
-            const taskMinutes = hour * 60 + minute;
-            if (date === today && taskMinutes <= nowMinutes) continue;
-            nextTask = task;
-            nextDate = date;
-            break;
-          }
-          if (nextTask) break;
-        }
-
-        const currentTask = currentCandidate && !currentCandidate.done ? currentCandidate : null;
-        const nextDateLabel = !nextTask
-          ? ""
-          : nextDate === today ? "Coming up today"
-            : nextDate === nextDateKey(today) ? "Tomorrow" : prettyDate(nextDate);
-        $("currentTitle").textContent = currentTask ? currentTask.title : "Nothing in progress";
-        $("currentTitle").classList.toggle("focus-empty", !currentTask);
-        $("currentMeta").innerHTML = currentTask
-          ? `<span class="time-pill">${formatTime(currentTask.time)}</span><span>Scheduled for this time slot</span>`
-          : "Your next task will show here.";
-        $("nextTitle").textContent = nextTask ? nextTask.title : "You're all caught up";
-        $("nextTitle").classList.toggle("focus-empty", !nextTask);
-        $("nextMeta").innerHTML = nextTask
-          ? `<span class="time-pill">${formatTime(nextTask.time)}</span><span>${nextDateLabel}</span>`
-          : "Add a task to plan ahead.";
-        $("todayChip").textContent = prettyDate(today);
-
-        const notificationText = `Current: ${currentTask ? currentTask.title : "None"} · Up next: ${nextTask ? `${nextTask.title} (${nextDateLabel})` : "None"}`;
-        if (allowNotification && notificationsEnabled && notificationText !== lastNotificationText) {
-          lastNotificationText = notificationText;
-          try {
-            new Notification("Daymark · Today's plan", {
-              body: notificationText,
-              tag: "daymark-daily-plan",
-              icon: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#204e3a"/><path d="M20 16v8m24-8v8M15 29h34M20 22h24a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5V27a5 5 0 0 1 5-5Z" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="m25 39 5 5 10-11" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-            });
-          } catch (error) {
-            console.warn("Browser notification could not be shown:", error);
-          }
-        }
-      }
+      function renderUpcomingTasks(allowNotification=true){
+              const today=localDateKey();
+              const now=new Date();
+              const nowTime=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+              const groups=Object.keys(tasksByDate)
+                .filter(date=>date>=today&&isValidDateKey(date))
+                .sort()
+                .map(date=>({date,tasks:dateTasks(date).filter(task=>!task.done)}))
+                .filter(group=>group.tasks.length);
+              const pendingCount=groups.reduce((count,group)=>count+group.tasks.length,0);
+              $('upcomingCount').textContent=pendingCount+' '+(pendingCount===1?'task':'tasks');
+              if(!groups.length){
+                $('upcomingList').innerHTML='<div class="upcoming-empty">No pending tasks today or later.</div>';
+              }else{
+                $('upcomingList').innerHTML=groups.map(group=>{
+                  const rows=group.tasks.map(task=>
+                    '<div class="upcoming-task"><span class="upcoming-task-time">'+formatTime(task.time)+'</span><span class="upcoming-task-name" title="'+escapeHTML(task.title)+'">'+escapeHTML(task.title)+'</span></div>'
+                  ).join('');
+                  return '<section class="upcoming-day-group"><h3 class="upcoming-day-label">'+escapeHTML(upcomingDateLabel(group.date,today))+'</h3>'+rows+'</section>';
+                }).join('');
+              }
+              const nextTask=groups.flatMap(group=>group.tasks.map(task=>({date:group.date,task})))
+                .find(({date,task})=>date>today||task.time>nowTime);
+              const notificationText=nextTask
+                ? nextTask.task.title+' · '+upcomingDateLabel(nextTask.date,today)+' at '+formatTime(nextTask.task.time)
+                : 'No later tasks';
+              $('todayChip').textContent=prettyDate(today);
+              if(allowNotification&&notificationsEnabled&&notificationText!==lastNotificationText){
+                lastNotificationText=notificationText;
+                try{
+                  new Notification('Daymark · Upcoming tasks',{
+                    body:nextTask?'Up next: '+notificationText:notificationText,
+                    tag:'daymark-upcoming-tasks'
+                  });
+                }catch(error){console.warn('Browser notification could not be shown:',error);}
+              }
+            }
 
       function showToast(message) {
         toast.textContent = message;
@@ -523,7 +490,7 @@
         viewDate.value = date;
         saveViewDate();
         renderList();
-        updateBanner();
+        renderUpcomingTasks();
         $("taskTitle").value = "";
         $("taskTitle").focus();
         showToast("Task added to your schedule.");
@@ -538,7 +505,7 @@
         task.done = control.checked;
         saveTasks();
         renderList();
-        updateBanner();
+        renderUpcomingTasks();
       });
 
       taskList.addEventListener("click", (event) => {
@@ -547,8 +514,8 @@
           const sourceDate = viewDate.value;
           const tasks = tasksByDate[sourceDate] || [];
           const task = tasks.find((item) => item.id === moveControl.dataset.id);
-          if (!task || task.done) return;
-          const targetDate = nextDateKey(sourceDate);
+          const targetDate = localDateKey();
+          if (!task || task.done || sourceDate === targetDate) return;
           const remaining = tasks.filter((item) => item.id !== task.id);
           if (remaining.length) tasksByDate[sourceDate] = remaining;
           else delete tasksByDate[sourceDate];
@@ -556,7 +523,7 @@
           tasksByDate[targetDate].push(task);
           saveTasks();
           renderList();
-          updateBanner();
+          renderUpcomingTasks();
           showToast(`Moved "${task.title}" to ${prettyDate(targetDate)}.`);
           return;
         }
@@ -570,7 +537,7 @@
         else delete tasksByDate[viewDate.value];
         saveTasks();
         renderList();
-        updateBanner();
+        renderUpcomingTasks();
         showToast("Task deleted.");
       });
 
@@ -599,7 +566,7 @@
           viewDate.value = localDateKey();
           saveViewDate();
           renderList();
-          updateBanner();
+          renderUpcomingTasks();
           showToast("Backup restored.");
         } catch (error) {
           console.error("Could not restore backup:", error);
@@ -626,7 +593,7 @@
           $("notifyButtonText").textContent = "Alerts on";
           $("notifyButton").title = "Browser notifications enabled";
           lastNotificationText = "";
-          updateBanner();
+          renderUpcomingTasks();
           showToast("Browser notifications enabled.");
         } else {
           showToast("Notification permission was not granted.");
@@ -640,9 +607,9 @@
       now.setMinutes(Math.ceil(now.getMinutes() / 5) * 5, 0, 0);
       taskTime.value = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       renderList();
-      updateBanner(false);
+      renderUpcomingTasks(false);
       setInterval(() => {
-        updateBanner();
+        renderUpcomingTasks();
         if (viewDate.value === localDateKey()) renderList();
       }, 10000);
     })();
